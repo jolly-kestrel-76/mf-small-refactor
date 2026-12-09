@@ -20,6 +20,18 @@ economical):
 Chosen line: deadpan understatement. "small refactor" collides with the
 scale, and "all of them load-bearing" lands the punchline in one breath --
 every file it touched was structural, so the "small" was never small.
+
+Revision round (2026-12-10): the line was re-judged against 7 fresh
+alternatives ("minor cleanup: 214 files, still calling it small";
+"small refactor (214 files). it was small. the diff is not.";
+"refactor: small change, 214 files, zero regrets";
+"just a small refactor (214 files, 0 apologies)";
+"small refactor, 214 files -- the word 'small' is doing a lot of work";
+"tiny cleanup: 214 files, none of them optional";
+"small refactor: 214 files, the small was a lie"). None beat the chosen
+line on the criteria -- the alternatives narrate the joke, break commit
+register, or mine the scale gap less directly -- so the line stays, and
+the revision instead tightened the code (a validation guard in main()).
 """
 
 import os
@@ -28,6 +40,8 @@ LINE = "small refactor: 214 files, all of them load-bearing"
 
 
 def main() -> None:
+    if not LINE or "\n" in LINE or not 1 <= len(LINE) <= 140:
+        raise ValueError("entry line must be a single line of 1-140 chars")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE + "\n")
